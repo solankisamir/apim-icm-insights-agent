@@ -1,0 +1,56 @@
+
+
+### Execute Kusto Query with Master Key
+POST https://apim-kusto-function-esdbhufuerf8btef.westus3-01.azurewebsites.net/api/ExecuteQuery
+x-functions-key: {{DEFAULT_FUNCTION_APP_KEY}}
+Content-Type: application/json
+
+{
+    "query": "All(\"Orchestration\") | where PreciseTimeStamp > ago(1h) | take 10",
+    "database": "APIMProd"
+}
+
+### Execute Kusto Query with Default Key =
+POST https://apim-kusto-function-esdbhufuerf8btef.westus3-01.azurewebsites.net/api/ExecuteQuery
+x-functions-key: {{DEFAULT_FUNCTION_APP_KEY}}
+Content-Type: application/json
+
+{
+    "query": "All(\"Orchestration\") | where PreciseTimeStamp > ago(1h) | take 10",
+    "database": "APIMProd"
+}
+
+### Get Table Schema with code
+GET https://apim-kusto-function-esdbhufuerf8btef.westus3-01.azurewebsites.net/api/GetTableSchema?table=ResourceProvider
+Content-Type: application/json
+x-functions-key: {{DEFAULT_FUNCTION_APP_KEY}}
+
+
+### Get Table Schema with Function Key
+GET https://apim-kusto-function-esdbhufuerf8btef.westus3-01.azurewebsites.net/api/GetTableSchema?table=OrchestrationKpi
+x-functions-key: {{DEFAULT_FUNCTION_APP_KEY}}
+Content-Type: application/json
+
+
+### Sample Table Data
+POST https://apim-kusto-function-esdbhufuerf8btef.westus3-01.azurewebsites.net/api/SampleTableData?table=ResourceProvider
+x-functions-key: {{DEFAULT_FUNCTION_APP_KEY}}
+Content-Type: application/json
+
+
+###  az account get-access-token --resource https://ai.azure.com
+
+### Invoke Azure OpenAI Service
+POST https://apim-icm-insights-resource.services.ai.azure.com/api/projects/apim-icm-insights/openai/v1/responses?api-version=2025-11-15-preview
+Content-Type: application/json
+Authorization: Bearer {{AuthorizationToken}}
+
+{
+    "model": "gpt-4.1",
+    "input": "Investigate the issue with [api-euapbn1-prod-01-rp] API RP Alert: SKUv1 Activation SuccessRate Below 95% SLA (with 6+ occurrence) starting from 1/29/2026 5:32:04 PM.",
+    "store": true,
+    "agent": {
+      "name": "apim-kusto-agent-openapi",
+      "type": "agent_reference"
+    }
+  }
